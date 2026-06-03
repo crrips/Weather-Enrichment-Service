@@ -13,6 +13,13 @@ test.db
 # Frontend
 frontend/node_modules/
 frontend/dist/
+.angular
+.angular/cache
 
 # Docker
 *.log
+
+# OS
+.DS_Store
+*.DS_Store
+**/.DS_Store
