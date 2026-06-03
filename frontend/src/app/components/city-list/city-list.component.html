@@ -1,0 +1,45 @@
+<div class="container">
+  <h1>Weather Enrichment Service</h1>
+
+  <app-add-city (cityAdded)="onCityAdded($event)"></app-add-city>
+
+  <div *ngIf="loading" class="loading">Loading cities...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <div *ngIf="!loading && cities.length === 0 && !error" class="empty">
+    No cities added yet.
+  </div>
+
+  <ul class="city-list" *ngIf="cities.length > 0">
+    <li *ngFor="let city of cities; trackBy: trackById" class="city-card">
+      <div class="city-header">
+        <span class="city-name">{{ city.name }}</span>
+        <div class="city-actions">
+          <button
+            class="refresh-btn"
+            (click)="refreshWeather(city)"
+            [disabled]="isRefreshing(city) || isDeleting(city)"
+          >
+            {{ isRefreshing(city) ? 'Refreshing...' : 'Refresh Weather' }}
+          </button>
+          <button
+            class="delete-btn"
+            (click)="deleteCity(city)"
+            [disabled]="isDeleting(city) || isRefreshing(city)"
+          >
+            {{ isDeleting(city) ? 'Deleting...' : 'Delete' }}
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="city.latest_weather; else noWeather" class="weather-info">
+        <div>Temperature: {{ city.latest_weather.temperature }}°C</div>
+        <div>Humidity: {{ city.latest_weather.humidity }}%</div>
+        <div>Description: {{ city.latest_weather.description }}</div>
+      </div>
+      <ng-template #noWeather>
+        <div class="weather-pending">Weather data pending...</div>
+      </ng-template>
+    </li>
+  </ul>
+</div>

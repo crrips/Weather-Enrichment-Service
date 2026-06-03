@@ -1,0 +1,14 @@
+<form class="add-city-form" (ngSubmit)="submit()">
+  <input
+    type="text"
+    placeholder="Enter city name"
+    [(ngModel)]="cityName"
+    name="cityName"
+    [disabled]="loading"
+    class="city-input"
+  />
+  <button type="submit" [disabled]="loading || !cityName.trim()" class="add-btn">
+    {{ loading ? 'Adding...' : 'Add City' }}
+  </button>
+  <span *ngIf="error" class="add-error">{{ error }}</span>
+</form>

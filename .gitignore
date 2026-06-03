@@ -1,0 +1,18 @@
+# Environment
+.env
+
+# Backend
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+test.db
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Docker
+*.log
